@@ -1475,8 +1475,8 @@
     <svg width="14" height="14" viewBox="0 0 32 32" fill="currentColor" style="vertical-align:middle;margin-right:7px;margin-bottom:1px"><path d="M26,29h-.17C6.18,27.87,3.39,11.29,3,6.23A3,3,0,0,1,5.76,3h5.51a2,2,0,0,1,1.86,1.26L14.65,8a2,2,0,0,1-.44,2.16l-2.13,2.15a9.37,9.37,0,0,0,7.58,7.6l2.17-2.15A2,2,0,0,1,24,17.35l3.77,1.51A2,2,0,0,1,29,20.72V26A3,3,0,0,1,26,29ZM6,5A1,1,0,0,0,5,6v.08C5.46,12,8.41,26,25.94,27A1,1,0,0,0,27,26.06V20.72l-3.77-1.51-2.87,2.85L19.88,22C11.18,20.91,10,12.21,10,12.12l-.06-.48,2.84-2.87L11.28,5Z"/></svg>310.308.7383
   </a>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#stack">Toolkit</a></li>
+    <li hidden style="display:none"><a href="#about">About</a></li>
+    <li hidden style="display:none"><a href="#stack">Toolkit</a></li>
     <li><a href="#work">Case Studies</a></li>
     <li><a href="#apps">iOS Apps</a></li>
     <li><a href="#portfolio">Gallery</a></li>
@@ -1593,7 +1593,7 @@
 </div>
 
 <!-- ══════════════════ ABOUT ══════════════════ -->
-<div class="about-wrap" id="about">
+<div class="about-wrap" id="about" hidden style="display:none">
 
   <!-- ═══ Animated Neural Net Decoration ═══ -->
   <svg class="about-deco" id="aboutDeco" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1809,7 +1809,7 @@
 </div>
 
 <!-- ══════════════════ STACK ══════════════════ -->
-<div class="section-wrap" id="stack">
+<div class="section-wrap" id="stack" hidden style="display:none">
 
   <!-- Deco: overlapping discipline circles + grid spec lines -->
   <svg class="section-deco" id="stackDeco" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1970,7 +1970,7 @@
   </svg>
 
   <div class="work-inner" id="workInner">
-    <div class="eyebrow reveal">03 / Case Studies</div>
+    <div class="eyebrow reveal">01 / Case Studies</div>
     <h2 class="section-heading reveal d1">Selected<br>Work.</h2>
 
     <div class="work-list">
@@ -2186,7 +2186,7 @@
   <div class="apps-inner">
     <div class="apps-head">
       <div>
-        <div class="eyebrow reveal">04 / iOS Apps</div>
+        <div class="eyebrow reveal">02 / iOS Apps</div>
         <h2 class="section-heading reveal d1">Coming<br>Soon.</h2>
       </div>
       <p class="apps-intro reveal d2">Four independent iOS apps, designed end to end: product, interface, and brand. All four are coming soon to the App Store, and each has a live interactive prototype you can try in your browser today.</p>
@@ -2251,7 +2251,7 @@
 <!-- ══════════════════ PORTFOLIO ══════════════════ -->
 <div class="portfolio-wrap" id="portfolio">
   <div class="section-inner">
-    <div class="eyebrow reveal">05 / Gallery</div>
+    <div class="eyebrow reveal">03 / Gallery</div>
     <h2 class="section-heading reveal d1">Selects.</h2>
 
     <div class="portfolio-grid">
@@ -2475,7 +2475,7 @@
   </svg>
 
   <div class="process-inner" id="processInner">
-    <div class="eyebrow reveal">06 / Process</div>
+    <div class="eyebrow reveal">04 / Process</div>
     <h2 class="section-heading reveal d1">From Brief<br>to Ship.</h2>
 
     <div class="process-steps">
@@ -2656,7 +2656,7 @@ try { (function () {
     const mid     = document.getElementById(midId);
     const near    = document.getElementById(nearId);
     // Content wrappers intentionally NOT parallaxed to avoid overflow issues
-    if (!section || !deep || !mid || !near) return;
+    if (!section || section.hidden || !deep || !mid || !near) return;
 
     const s = speeds || { deep: 0.06, mid: 0.16, near: 0.30 };
 
@@ -2916,7 +2916,7 @@ try {
       let useLightNav = false;
       lightNavSections.forEach(id => {
         const el = document.getElementById(id);
-        if (!el) return;
+        if (!el || el.hidden) return;
         const rect = el.getBoundingClientRect();
         if (rect.top <= mid && rect.bottom > mid) useLightNav = true;
       });
