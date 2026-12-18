@@ -1415,6 +1415,42 @@
     /* Work items */
     .work-item { padding: 32px 0; gap: 20px; }
   }
+  /* ─── IOS APPS ───────────────────────────────────────── */
+  .apps-wrap{background:var(--white);padding:130px 56px;position:relative;overflow:hidden}
+  .apps-inner{max-width:var(--max);margin:0 auto;position:relative;z-index:1}
+  .apps-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+  .apps-intro{font-size:17px;line-height:1.75;color:rgba(0,0,0,.78);max-width:520px;padding-bottom:8px}
+  .apps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:80px}
+  .app-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--white);border:1px solid rgba(0,0,0,.1);transition:border-color .3s}
+  .app-card:hover{border-color:var(--red)}
+  .app-stage{position:relative;overflow:hidden;border-right:1px solid rgba(0,0,0,.1);min-height:520px}
+  .app-stage img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s ease}
+  .app-card:hover .app-stage img{transform:scale(1.03)}
+  .app-body{display:flex;flex-direction:column;padding:36px}
+  .app-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .app-status{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--white);background:var(--black);padding:4px 10px;border:1px solid var(--black)}
+  .app-lockup{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+  .app-icon{width:64px;height:64px;flex:0 0 64px;border-radius:22.37%;overflow:hidden;border:1px solid rgba(0,0,0,.08);display:block}
+  .app-icon img{width:100%;height:100%;display:block;object-fit:cover}
+  .app-title{font-size:clamp(28px,2.6vw,40px);font-weight:900;letter-spacing:-.04em;text-transform:uppercase;line-height:.92;color:var(--black)}
+  .app-tagline{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--black);margin-bottom:14px}
+  .app-desc{font-size:15px;line-height:1.75;color:rgba(0,0,0,.78)}
+  .app-ctas{margin-top:auto;padding-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  .app-ctas .work-cta{margin-top:0}
+  .app-card a:focus-visible{outline:2px solid var(--black);outline-offset:3px}
+  @media (prefers-reduced-motion: reduce){.app-stage img{transition:none}.app-card:hover .app-stage img{transform:none}}
+  @media (max-width:900px){.apps-head{grid-template-columns:1fr;gap:28px}.apps-grid{grid-template-columns:1fr}}
+  @media (max-width:768px){
+    .apps-wrap{padding:80px 20px}.apps-grid{margin-top:48px;gap:20px}
+    .app-card{grid-template-columns:1fr}
+    .app-stage{min-height:0;aspect-ratio:1/1;border-right:none;border-bottom:1px solid rgba(0,0,0,.1)}
+    .app-body{padding:24px 20px 28px}.app-meta{margin-bottom:20px}
+    .app-icon{width:52px;height:52px;flex-basis:52px}.app-lockup{gap:14px}
+    .app-tagline{font-size:16px}.app-desc{font-size:14px}
+    .app-ctas{padding-top:24px;gap:10px}
+    .app-ctas .work-cta{width:100%;justify-content:space-between}
+  }
+  @media (max-width:480px){.apps-wrap{padding:64px 16px}}
   /* Safety net: if JS never fires, reveal elements still appear after 1s */
   @media (prefers-reduced-motion: no-preference) {
     .reveal:not(.in) { animation: revealFallback 0s 1.5s forwards; }
@@ -1442,6 +1478,7 @@
     <li><a href="#about">About</a></li>
     <li><a href="#stack">Toolkit</a></li>
     <li><a href="#work">Case Studies</a></li>
+    <li><a href="#apps">iOS Apps</a></li>
     <li><a href="#portfolio">Gallery</a></li>
     <li><a href="#process">Process</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -2144,10 +2181,77 @@
   </div>
 </div>
 
+<!-- ══════════════════ IOS APPS ══════════════════ -->
+<section id="apps" class="apps-wrap">
+  <div class="apps-inner">
+    <div class="apps-head">
+      <div>
+        <div class="eyebrow reveal">04 / iOS Apps</div>
+        <h2 class="section-heading reveal d1">Coming<br>Soon.</h2>
+      </div>
+      <p class="apps-intro reveal d2">Four independent iOS apps, designed end to end: product, interface, and brand. All four are coming soon to the App Store, and each has a live interactive prototype you can try in your browser today.</p>
+    </div>
+    <div class="apps-grid">
+      <article class="app-card reveal">
+        <div class="app-stage"><img src="ios-apps/type-and-grid-hero.jpg" alt="Type &amp; Grid daily crossword board on iPhone" width="1320" height="2172" loading="lazy"></div>
+        <div class="app-body">
+          <div class="app-meta"><span class="app-status">Coming Soon · App Store</span><span class="work-tag">Games</span><span class="work-tag">Word &amp; Puzzle</span></div>
+          <div class="app-lockup"><span class="app-icon"><img src="ios-apps/type-and-grid-icon.png" alt="" width="64" height="64" loading="lazy"></span><h3 class="app-title">Type &amp; Grid</h3></div>
+          <p class="app-tagline">Daily Crossword. Race Friends.</p>
+          <p class="app-desc">0→1 iOS product and brand design for a daily crossword you spell on a letter wheel, then race friends on the same board.</p>
+          <div class="app-ctas">
+            <a class="work-cta" href="https://josephpaguirigandesign.github.io/type-and-grid-demo/" target="_blank" rel="noopener" aria-label="Try the Type &amp; Grid live demo">Try Live Demo <span class="arr">&rarr;</span></a>
+            <a class="work-cta work-cta--ghost" href="https://josephpaguirigandesign.github.io/type-and-grid-site/" target="_blank" rel="noopener" aria-label="Type &amp; Grid product page">Product Page <span class="arr">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="app-card reveal">
+        <div class="app-stage"><img src="ios-apps/ccd-04-hero.jpg" alt="CCD 04 retro digicam viewfinder on iPhone" width="1320" height="2108" loading="lazy"></div>
+        <div class="app-body">
+          <div class="app-meta"><span class="app-status">Coming Soon · App Store</span><span class="work-tag">Photo &amp; Video</span><span class="work-tag">Pocket Synth-Cam</span></div>
+          <div class="app-lockup"><span class="app-icon"><img src="ios-apps/ccd-04-icon.png" alt="" width="64" height="64" loading="lazy"></span><h3 class="app-title">CCD 04</h3></div>
+          <p class="app-tagline">Retro Flash, Film &amp; Date Stamp</p>
+          <p class="app-desc">Independent iOS product design for a pocket synth-cam: swappable sensor chips, direct flash, and an amber date stamp.</p>
+          <div class="app-ctas">
+            <a class="work-cta" href="https://josephpaguirigandesign.github.io/ccd04-demo/" target="_blank" rel="noopener" aria-label="Try the CCD 04 live demo">Try Live Demo <span class="arr">&rarr;</span></a>
+            <a class="work-cta work-cta--ghost" href="https://josephpaguirigandesign.github.io/ccd04-site/" target="_blank" rel="noopener" aria-label="CCD 04 product page">Product Page <span class="arr">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="app-card reveal">
+        <div class="app-stage"><img src="ios-apps/varsity-hero.jpg" alt="Varsity HSPT Prep training dashboard on iPhone" width="1320" height="2088" loading="lazy"></div>
+        <div class="app-body">
+          <div class="app-meta"><span class="app-status">Coming Soon · App Store</span><span class="work-tag">Education</span><span class="work-tag">HSPT Prep</span></div>
+          <div class="app-lockup"><span class="app-icon"><img src="ios-apps/varsity-icon.png" alt="" width="64" height="64" loading="lazy"></span><h3 class="app-title">Varsity — HSPT Prep</h3></div>
+          <p class="app-tagline">Train Like a Top Scorer</p>
+          <p class="app-desc">0→1 iOS product design that turns HSPT prep into daily training: short drills, timed mocks, and a live score estimate.</p>
+          <div class="app-ctas">
+            <a class="work-cta" href="https://josephpaguirigandesign.github.io/varsity-hspt-demo/" target="_blank" rel="noopener" aria-label="Try the Varsity — HSPT Prep live demo">Try Live Demo <span class="arr">&rarr;</span></a>
+            <a class="work-cta work-cta--ghost" href="https://josephpaguirigandesign.github.io/varsity-hspt-site/" target="_blank" rel="noopener" aria-label="Varsity — HSPT Prep product page">Product Page <span class="arr">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="app-card reveal">
+        <div class="app-stage"><img src="ios-apps/bowmark-hero.jpg" alt="Bowmark spoiler-free birthday wishlist on iPhone" width="1320" height="2398" loading="lazy"></div>
+        <div class="app-body">
+          <div class="app-meta"><span class="app-status">Coming Soon · App Store</span><span class="work-tag">Lifestyle</span><span class="work-tag">Family Birthdays</span></div>
+          <div class="app-lockup"><span class="app-icon"><img src="ios-apps/bowmark-icon.png" alt="" width="64" height="64" loading="lazy"></span><h3 class="app-title">Bowmark</h3></div>
+          <p class="app-tagline">Spoiler-Free Birthday Lists</p>
+          <p class="app-desc">Independent iOS product and brand design for birthday lists for all ages, shared by private link so the surprise stays intact.</p>
+          <div class="app-ctas">
+            <a class="work-cta" href="https://josephpaguirigandesign.github.io/bowmark-demo/" target="_blank" rel="noopener" aria-label="Try the Bowmark live demo">Try Live Demo <span class="arr">&rarr;</span></a>
+            <a class="work-cta work-cta--ghost" href="https://josephpaguirigandesign.github.io/bowmark-site/" target="_blank" rel="noopener" aria-label="Bowmark product page">Product Page <span class="arr">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════════════ PORTFOLIO ══════════════════ -->
 <div class="portfolio-wrap" id="portfolio">
   <div class="section-inner">
-    <div class="eyebrow reveal">04 / Gallery</div>
+    <div class="eyebrow reveal">05 / Gallery</div>
     <h2 class="section-heading reveal d1">Selects.</h2>
 
     <div class="portfolio-grid">
@@ -2371,7 +2475,7 @@
   </svg>
 
   <div class="process-inner" id="processInner">
-    <div class="eyebrow reveal">05 / Process</div>
+    <div class="eyebrow reveal">06 / Process</div>
     <h2 class="section-heading reveal d1">From Brief<br>to Ship.</h2>
 
     <div class="process-steps">
