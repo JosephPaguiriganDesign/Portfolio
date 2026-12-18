@@ -1423,7 +1423,7 @@
   .apps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:80px}
   .app-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--white);border:1px solid rgba(0,0,0,.1);transition:border-color .3s}
   .app-card:hover{border-color:var(--red)}
-  .app-stage{position:relative;overflow:hidden;border-right:1px solid rgba(0,0,0,.1);min-height:520px}
+  .app-stage{position:relative;display:block;cursor:pointer;text-decoration:none;overflow:hidden;border-right:1px solid rgba(0,0,0,.1);min-height:520px}
   .app-stage img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s ease}
   .app-card:hover .app-stage img{transform:scale(1.03)}
   .app-body{display:flex;flex-direction:column;padding:36px}
@@ -2190,7 +2190,7 @@
     </div>
     <div class="apps-grid">
       <article class="app-card reveal">
-        <div class="app-stage"><img src="ios-apps/type-and-grid-hero.jpg" alt="Type &amp; Grid daily crossword board on iPhone" width="1320" height="2172" loading="lazy"></div>
+        <a class="app-stage" href="case-type-and-grid.html" data-case="case-type-and-grid.html" role="button" tabindex="0" aria-label="View Type &amp; Grid design &amp; screens"><img src="ios-apps/type-and-grid-hero.jpg" alt="Type &amp; Grid daily crossword board on iPhone" width="1320" height="2172" loading="lazy"></a>
         <div class="app-body">
           <div class="app-meta"><span class="app-status">Coming Soon · App Store</span><span class="work-tag">Games</span><span class="work-tag">Word &amp; Puzzle</span></div>
           <div class="app-lockup"><span class="app-icon"><img src="ios-apps/type-and-grid-icon.png" alt="" width="64" height="64" loading="lazy"></span><h3 class="app-title">Type &amp; Grid</h3></div>
@@ -2198,12 +2198,12 @@
           <p class="app-desc">0→1 iOS product and brand design for a daily crossword you spell on a letter wheel, then race friends on the same board.</p>
           <div class="app-ctas">
             <a class="work-cta" href="https://josephpaguirigandesign.github.io/type-and-grid-demo/" target="_blank" rel="noopener" aria-label="Try the Type &amp; Grid live demo">Try Live Demo <span class="arr">&rarr;</span></a>
-            <a class="work-cta work-cta--ghost" href="https://josephpaguirigandesign.github.io/type-and-grid-site/" target="_blank" rel="noopener" aria-label="Type &amp; Grid product page">Product Page <span class="arr">&rarr;</span></a>
+            <a class="work-cta work-cta--ghost" href="case-type-and-grid.html" data-case="case-type-and-grid.html" aria-label="View Type &amp; Grid design &amp; screens">Design &amp; Screens <span class="arr">&rarr;</span></a>
           </div>
         </div>
       </article>
       <article class="app-card reveal">
-        <div class="app-stage"><img src="ios-apps/ccd-04-hero.jpg" alt="CCD 04 retro digicam viewfinder on iPhone" width="1320" height="2108" loading="lazy"></div>
+        <a class="app-stage" href="case-ccd04.html" data-case="case-ccd04.html" role="button" tabindex="0" aria-label="View CCD 04 design &amp; screens"><img src="ios-apps/ccd-04-hero.jpg" alt="CCD 04 retro digicam viewfinder on iPhone" width="1320" height="2108" loading="lazy"></a>
         <div class="app-body">
           <div class="app-meta"><span class="app-status">Coming Soon · App Store</span><span class="work-tag">Photo &amp; Video</span><span class="work-tag">Pocket Synth-Cam</span></div>
           <div class="app-lockup"><span class="app-icon"><img src="ios-apps/ccd-04-icon.png" alt="" width="64" height="64" loading="lazy"></span><h3 class="app-title">CCD 04</h3></div>
@@ -2211,12 +2211,12 @@
           <p class="app-desc">Independent iOS product design for a pocket synth-cam: swappable sensor chips, direct flash, and an amber date stamp.</p>
           <div class="app-ctas">
             <a class="work-cta" href="https://josephpaguirigandesign.github.io/ccd04-demo/" target="_blank" rel="noopener" aria-label="Try the CCD 04 live demo">Try Live Demo <span class="arr">&rarr;</span></a>
-            <a class="work-cta work-cta--ghost" href="https://josephpaguirigandesign.github.io/ccd04-site/" target="_blank" rel="noopener" aria-label="CCD 04 product page">Product Page <span class="arr">&rarr;</span></a>
+            <a class="work-cta work-cta--ghost" href="case-ccd04.html" data-case="case-ccd04.html" aria-label="View CCD 04 design &amp; screens">Design &amp; Screens <span class="arr">&rarr;</span></a>
           </div>
         </div>
       </article>
       <article class="app-card reveal">
-        <div class="app-stage"><img src="ios-apps/varsity-hero.jpg" alt="Varsity HSPT Prep training dashboard on iPhone" width="1320" height="2088" loading="lazy"></div>
+        <a class="app-stage" href="case-varsity.html" data-case="case-varsity.html" role="button" tabindex="0" aria-label="View Varsity — HSPT Prep design &amp; screens"><img src="ios-apps/varsity-hero.jpg" alt="Varsity HSPT Prep training dashboard on iPhone" width="1320" height="2088" loading="lazy"></a>
         <div class="app-body">
           <div class="app-meta"><span class="app-status">Coming Soon · App Store</span><span class="work-tag">Education</span><span class="work-tag">HSPT Prep</span></div>
           <div class="app-lockup"><span class="app-icon"><img src="ios-apps/varsity-icon.png" alt="" width="64" height="64" loading="lazy"></span><h3 class="app-title">Varsity — HSPT Prep</h3></div>
@@ -2224,12 +2224,12 @@
           <p class="app-desc">0→1 iOS product design that turns HSPT prep into daily training: short drills, timed mocks, and a live score estimate.</p>
           <div class="app-ctas">
             <a class="work-cta" href="https://josephpaguirigandesign.github.io/varsity-hspt-demo/" target="_blank" rel="noopener" aria-label="Try the Varsity — HSPT Prep live demo">Try Live Demo <span class="arr">&rarr;</span></a>
-            <a class="work-cta work-cta--ghost" href="https://josephpaguirigandesign.github.io/varsity-hspt-site/" target="_blank" rel="noopener" aria-label="Varsity — HSPT Prep product page">Product Page <span class="arr">&rarr;</span></a>
+            <a class="work-cta work-cta--ghost" href="case-varsity.html" data-case="case-varsity.html" aria-label="View Varsity — HSPT Prep design &amp; screens">Design &amp; Screens <span class="arr">&rarr;</span></a>
           </div>
         </div>
       </article>
       <article class="app-card reveal">
-        <div class="app-stage"><img src="ios-apps/bowmark-hero.jpg" alt="Bowmark spoiler-free birthday wishlist on iPhone" width="1320" height="2398" loading="lazy"></div>
+        <a class="app-stage" href="case-bowmark.html" data-case="case-bowmark.html" role="button" tabindex="0" aria-label="View Bowmark design &amp; screens"><img src="ios-apps/bowmark-hero.jpg" alt="Bowmark spoiler-free birthday wishlist on iPhone" width="1320" height="2398" loading="lazy"></a>
         <div class="app-body">
           <div class="app-meta"><span class="app-status">Coming Soon · App Store</span><span class="work-tag">Lifestyle</span><span class="work-tag">Family Birthdays</span></div>
           <div class="app-lockup"><span class="app-icon"><img src="ios-apps/bowmark-icon.png" alt="" width="64" height="64" loading="lazy"></span><h3 class="app-title">Bowmark</h3></div>
@@ -2237,12 +2237,12 @@
           <p class="app-desc">Independent iOS product and brand design for birthday lists for all ages, shared by private link so the surprise stays intact.</p>
           <div class="app-ctas">
             <a class="work-cta" href="https://josephpaguirigandesign.github.io/bowmark-demo/" target="_blank" rel="noopener" aria-label="Try the Bowmark live demo">Try Live Demo <span class="arr">&rarr;</span></a>
-            <a class="work-cta work-cta--ghost" href="https://josephpaguirigandesign.github.io/bowmark-site/" target="_blank" rel="noopener" aria-label="Bowmark product page">Product Page <span class="arr">&rarr;</span></a>
+            <a class="work-cta work-cta--ghost" href="case-bowmark.html" data-case="case-bowmark.html" aria-label="View Bowmark design &amp; screens">Design &amp; Screens <span class="arr">&rarr;</span></a>
           </div>
         </div>
       </article>
       <article class="app-card reveal">
-        <div class="app-stage"><img src="ios-apps/dropframe-hero.jpg" alt="Dropframe photo with a Santorini backdrop on iPhone" width="1320" height="2398" loading="lazy"></div>
+        <a class="app-stage" href="case-dropframe.html" data-case="case-dropframe.html" role="button" tabindex="0" aria-label="View Dropframe design &amp; screens"><img src="ios-apps/dropframe-hero.jpg" alt="Dropframe photo with a Santorini backdrop on iPhone" width="1320" height="2398" loading="lazy"></a>
         <div class="app-body">
           <div class="app-meta"><span class="app-status">Coming Soon · App Store</span><span class="work-tag">Photo &amp; Video</span><span class="work-tag">Travel Backdrops</span></div>
           <div class="app-lockup"><span class="app-icon"><img src="ios-apps/dropframe-icon.png" alt="" width="64" height="64" loading="lazy"></span><h3 class="app-title">Dropframe</h3></div>
@@ -2250,7 +2250,7 @@
           <p class="app-desc">Independent iOS product design for placing your own photo in a new backdrop, with 1,000 curated spots across 10 iconic cities and privacy-first processing.</p>
           <div class="app-ctas">
             <a class="work-cta" href="https://josephpaguirigandesign.github.io/dropframe-demo/" target="_blank" rel="noopener" aria-label="Try the Dropframe live demo">Try Live Demo <span class="arr">&rarr;</span></a>
-            <a class="work-cta work-cta--ghost" href="https://josephpaguirigandesign.github.io/dropframe-site/" target="_blank" rel="noopener" aria-label="Dropframe product page">Product Page <span class="arr">&rarr;</span></a>
+            <a class="work-cta work-cta--ghost" href="case-dropframe.html" data-case="case-dropframe.html" aria-label="View Dropframe design &amp; screens">Design &amp; Screens <span class="arr">&rarr;</span></a>
           </div>
         </div>
       </article>
@@ -2848,14 +2848,21 @@ try {
   const closeBtn = document.getElementById('cs-close');
   if (!overlay || !frame) return;
 
-  function openCS(url) {
+  let lastTrigger = null;
+
+  function openCS(url, trigger) {
+    lastTrigger = trigger || document.activeElement;
     overlay.classList.remove('cs-video-mode');
     frame.src = url;
     overlay.classList.add('cs-open');
     document.body.style.overflow = 'hidden';
-    if (closeBtn) closeBtn.classList.add('cs-visible');
+    if (closeBtn) {
+      closeBtn.classList.add('cs-visible');
+      closeBtn.focus({ preventScroll: true });
+    }
   }
-  function openVideo(url, title, caption) {
+  function openVideo(url, title, caption, trigger) {
+    lastTrigger = trigger || document.activeElement;
     overlay.classList.add('cs-video-mode');
     if (video) { video.src = url; }
     var capT = document.getElementById('cs-cap-title');
@@ -2864,7 +2871,10 @@ try {
     if (capS) capS.textContent = caption || '';
     overlay.classList.add('cs-open');
     document.body.style.overflow = 'hidden';
-    if (closeBtn) closeBtn.classList.add('cs-visible');
+    if (closeBtn) {
+      closeBtn.classList.add('cs-visible');
+      closeBtn.focus({ preventScroll: true });
+    }
     if (video) { video.play().catch(function(){}); }
   }
   function closeCS() {
@@ -2872,6 +2882,10 @@ try {
     document.body.style.overflow = '';
     if (closeBtn) closeBtn.classList.remove('cs-visible');
     if (video) { video.pause(); }
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus({ preventScroll: true });
+    }
+    lastTrigger = null;
     setTimeout(() => {
       frame.src = 'about:blank';
       if (video) { video.removeAttribute('src'); video.load(); }
@@ -2879,13 +2893,21 @@ try {
     }, 400);
   }
 
-  document.querySelectorAll('.work-cta[data-case], .work-cta[data-video], .work-preview[data-case], .work-preview[data-video]').forEach(a => {
+  document.querySelectorAll('.work-cta[data-case], .work-cta[data-video], .work-preview[data-case], .work-preview[data-video], .app-stage[data-case]').forEach(a => {
     a.addEventListener('click', e => {
       e.preventDefault();
       const v = a.getAttribute('data-video');
-      if (v) openVideo(v, a.getAttribute('data-video-title'), a.getAttribute('data-video-caption'));
-      else openCS(a.getAttribute('data-case'));
+      if (v) openVideo(v, a.getAttribute('data-video-title'), a.getAttribute('data-video-caption'), a);
+      else openCS(a.getAttribute('data-case'), a);
     });
+    if (a.classList.contains('app-stage')) {
+      a.addEventListener('keydown', e => {
+        if (e.key === ' ') {
+          e.preventDefault();
+          openCS(a.getAttribute('data-case'), a);
+        }
+      });
+    }
   });
   if (closeBtn) closeBtn.addEventListener('click', closeCS);
   overlay.addEventListener('click', e => {
@@ -2893,6 +2915,9 @@ try {
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && overlay.classList.contains('cs-open')) closeCS();
+  });
+  window.addEventListener('message', e => {
+    if (e.data === 'closeCS' && overlay.classList.contains('cs-open')) closeCS();
   });
 
   // Scroll bridge: forward wheel events anywhere over the overlay (including the

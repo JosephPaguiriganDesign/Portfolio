@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type & Grid — iOS App Design &amp; Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080B14; --bg2:#0E1628; --ink:#E8ECF5; --mute:#8A93A6;
+    --accent:#FF3B1F; --accent2:#D9FF00;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1100px;margin:0 auto;padding:120px 40px 128px}
+  .eyebrow-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:28px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.3em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .status-pill{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);padding:6px 12px;border-radius:999px}
+  .hero-lockup{display:flex;align-items:center;gap:24px;margin-bottom:28px}
+  .app-icon{width:76px;height:76px;flex:0 0 76px;border-radius:22.37%;overflow:hidden;border:1px solid rgba(255,255,255,0.16);background:#111}
+  .app-icon img{width:100%;height:100%;display:block;object-fit:cover}
+  h1{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(40px,7vw,84px);line-height:0.96;letter-spacing:-0.04em;color:#fff}
+  .tagline{font-size:clamp(20px,2.6vw,28px);font-weight:600;letter-spacing:-0.02em;color:#fff;margin-bottom:18px;line-height:1.25}
+  .sub{font-size:clamp(16px,2vw,20px);line-height:1.6;color:var(--mute);max-width:760px;margin-bottom:32px;font-weight:400}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+  .tags span{padding:9px 18px;border:1px solid rgba(255,255,255,0.16);border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#fff}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:60px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:background .2s,border-color .2s,color .2s,transform .2s}
+  .btn--primary{background:#fff;color:#080B14;border:1px solid #fff}
+  .btn--primary:hover{background:var(--accent);border-color:var(--accent);color:#080B14}
+  .btn--ghost{background:rgba(255,255,255,0.04);color:#fff;border:1px solid rgba(255,255,255,0.24)}
+  .btn--ghost:hover{background:rgba(255,255,255,0.12);border-color:#fff}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .bar{height:6px;width:100%;background:linear-gradient(90deg,var(--accent) 0 40%,var(--accent2) 40% 70%,rgba(255,255,255,0.08) 70%);margin-bottom:72px}
+  .label{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:var(--mute);margin:0 0 16px;font-weight:600}
+  .block{margin-top:88px}
+  .block--first{margin-top:0}
+  .block h2{font-family:'Inter',sans-serif;font-size:clamp(26px,3.8vw,44px);font-weight:700;letter-spacing:-0.025em;color:#fff;margin-bottom:14px;line-height:1.1}
+  .block p{font-size:clamp(15px,1.9vw,18px);line-height:1.6;color:var(--mute);max-width:720px;margin-bottom:36px}
+
+  /* 6.9" iOS Screen Gallery */
+  .screens-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .screen-card{margin:0;display:flex;flex-direction:column;gap:12px}
+  .screen-bezel{background:#0E1424;border:1px solid rgba(255,255,255,0.14);border-radius:24px;padding:8px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,0.45)}
+  .screen-bezel img{display:block;width:100%;height:auto;border-radius:17px}
+  .screen-card figcaption{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mute);padding:0 4px}
+
+  /* Product Page Design Showcase */
+  .site-showcase{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,0.72fr);gap:24px;align-items:start}
+  .browser-frame{background:#0E1424;border:1px solid rgba(255,255,255,0.16);border-radius:12px;overflow:hidden;box-shadow:0 20px 48px rgba(0,0,0,0.48)}
+  .browser-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#131B2E;border-bottom:1px solid rgba(255,255,255,0.1)}
+  .browser-dots{display:flex;gap:6px;flex:0 0 auto}
+  .browser-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.22);display:block}
+  .browser-url{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mute);background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+  .browser-frame img{display:block;width:100%;height:auto}
+  .phone-frame{background:#0E1424;border:1px solid rgba(255,255,255,0.18);border-radius:30px;padding:10px;box-shadow:0 20px 48px rgba(0,0,0,0.48);max-width:300px;width:100%;margin:0 auto}
+  .phone-notch{width:64px;height:5px;border-radius:999px;background:rgba(255,255,255,0.18);margin:2px auto 10px}
+  .phone-frame img{display:block;width:100%;height:auto;border-radius:20px}
+  .frame-cap{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mute);margin-top:12px}
+  .site-cta{margin-top:32px}
+
+  .foot{border-top:1px solid rgba(255,255,255,0.1);margin-top:104px;padding-top:32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  .foot .n{font-family:'Inter',sans-serif;font-size:18px;font-weight:700;color:#fff}
+  .foot .m{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--mute)}
+
+  .jp-back-nav{position:fixed;top:24px;left:24px;z-index:99999;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;background:rgba(14,22,40,0.92);color:#fff;font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:0.04em;text-decoration:none;border:1px solid rgba(255,255,255,0.18);border-radius:999px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(0,0,0,0.35);transition:background .2s,border-color .2s,transform .2s}
+  .jp-back-nav:hover{background:#0E1628;border-color:rgba(255,255,255,0.45);transform:translateX(-2px)}
+
+  @media (max-width:860px){
+    .screens-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .site-showcase{grid-template-columns:1fr;gap:28px}
+    .phone-frame{max-width:260px}
+  }
+  @media (max-width:680px){
+    .wrap{padding:76px 20px 88px}
+    .hero-lockup{gap:16px}
+    .app-icon{width:58px;height:58px;flex-basis:58px}
+    .cta-row{flex-direction:column}
+    .btn{width:100%;justify-content:space-between}
+    .bar{margin-bottom:52px}
+    .block{margin-top:64px}
+    .screens-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:14px;padding-bottom:10px;max-width:100%}
+    .screen-card{flex:0 0 76%;scroll-snap-align:start}
+    .jp-back-nav{top:14px;left:14px;padding:10px 15px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<a class="jp-back-nav" href="index.html#apps"><span class="arr">&larr;</span> Back to Portfolio</a>
+<script>
+  if (window.self !== window.top) {
+    var n = document.querySelector('.jp-back-nav');
+    if (n) n.style.display = 'none';
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && window.self !== window.top) {
+      window.parent.postMessage('closeCS', '*');
+    }
+  });
+</script>
+
+<div class="wrap">
+  <div class="eyebrow-row">
+    <div class="eyebrow">iOS App / 01</div>
+    <span class="status-pill">Coming Soon · App Store</span>
+  </div>
+
+  <div class="hero-lockup">
+    <span class="app-icon"><img src="ios-apps/type-and-grid-icon.png" alt="" width="76" height="76"></span>
+    <h1>Type & Grid</h1>
+  </div>
+
+  <p class="tagline">Daily Crossword. Race Friends.</p>
+  <p class="sub">End-to-end 0→1 product, visual identity, and interface design for a daily crossword you spell on a tactile letter wheel, then race friends on the exact same board. Designed around flat print-inspired inks, high-contrast grid legibility, and a crisp 9:16 shareable result poster.</p>
+  <div class="tags"><span>iOS Product Design</span><span>Brand & Typography</span><span>Games</span><span>Word & Puzzle</span></div>
+
+  <div class="cta-row">
+    <a class="btn btn--primary" href="https://josephpaguirigandesign.github.io/type-and-grid-demo/" target="_blank" rel="noopener" aria-label="Try the Type & Grid live demo">Try Live Demo <span aria-hidden="true">&rarr;</span></a>
+    <a class="btn btn--ghost" href="https://josephpaguirigandesign.github.io/type-and-grid-site/" target="_blank" rel="noopener" aria-label="Visit the Type & Grid live product page">Visit Live Product Page <span aria-hidden="true">&rarr;</span></a>
+  </div>
+
+  <div class="bar"></div>
+
+  <div class="block block--first">
+    <div class="label">iOS Design Screens · 6.9&quot; App Store</div>
+    <h2>Press-inspired typography on a tactile game stage.</h2>
+    <p>Five 6.9-inch App Store screens spanning the daily crossword stage, swipe-to-spell letter wheel, group race results, streak tracking, and alternate theme.</p>
+    <div class="screens-grid">
+      <figure class="screen-card">
+        <div class="screen-bezel">
+          <img src="ios-apps/screens/type-and-grid/01-hero-daily.jpg" alt="Type & Grid daily crossword board on iPhone" loading="lazy">
+        </div>
+        <figcaption>01 · Daily Crossword Stage</figcaption>
+      </figure>
+      <figure class="screen-card">
+        <div class="screen-bezel">
+          <img src="ios-apps/screens/type-and-grid/02-swipe-to-spell.jpg" alt="Type & Grid letter wheel swipe interaction" loading="lazy">
+        </div>
+        <figcaption>02 · Swipe-to-Spell Wheel</figcaption>
+      </figure>
+      <figure class="screen-card">
+        <div class="screen-bezel">
+          <img src="ios-apps/screens/type-and-grid/03-race-friends.jpg" alt="Type & Grid shareable group race result poster" loading="lazy">
+        </div>
+        <figcaption>03 · Race Friends Poster</figcaption>
+      </figure>
+      <figure class="screen-card">
+        <div class="screen-bezel">
+          <img src="ios-apps/screens/type-and-grid/04-streaks-widget.jpg" alt="Type & Grid daily streak and Home Screen widget" loading="lazy">
+        </div>
+        <figcaption>04 · Streaks & Home Widget</figcaption>
+      </figure>
+      <figure class="screen-card">
+        <div class="screen-bezel">
+          <img src="ios-apps/screens/type-and-grid/05-pro-cobalt-tamed.jpg" alt="Type & Grid alternate Cobalt Tamed visual theme" loading="lazy">
+        </div>
+        <figcaption>05 · Cobalt Tamed Theme</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">Product Page Design · Desktop &amp; Mobile</div>
+    <h2>Editorial launch page across desktop and mobile.</h2>
+    <p>Companion product site carrying the same flat-ink print hierarchy, clear App Store status, and direct access to the interactive prototype and support.</p>
+    <div class="site-showcase">
+      <div>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="browser-url">josephpaguirigandesign.github.io/type-and-grid-site/</div>
+          </div>
+          <img src="ios-apps/screens/type-and-grid/site-desktop.jpg" alt="Type & Grid product page desktop view (1440px)" loading="lazy">
+        </div>
+        <div class="frame-cap">Desktop · 1440px</div>
+      </div>
+      <div>
+        <div class="phone-frame">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <img src="ios-apps/screens/type-and-grid/site-mobile.jpg" alt="Type & Grid product page mobile view (390px)" loading="lazy">
+        </div>
+        <div class="frame-cap" style="text-align:center">Mobile · 390px</div>
+      </div>
+    </div>
+    <div class="site-cta">
+      <a class="btn btn--ghost" href="https://josephpaguirigandesign.github.io/type-and-grid-site/" target="_blank" rel="noopener" aria-label="Visit the Type & Grid live product page">Visit Live Product Page <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="n">Type & Grid &nbsp;·&nbsp; Independent iOS Product</div>
+    <div class="m">Games · Word & Puzzle · Coming Soon</div>
+  </div>
+</div>
+</body>
+</html>
